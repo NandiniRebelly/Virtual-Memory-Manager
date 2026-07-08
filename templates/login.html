@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Smart Virtual Memory Manager</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+
+<div class="core-grid" aria-hidden="true"></div>
+
+<main class="auth-shell">
+
+    <div class="auth-brand">
+        <div class="brand-mark">0x</div>
+        <h1>Smart Virtual Memory Manager</h1>
+        <p>FIFO &middot; LRU &middot; MRU &middot; AI-based paging, visualized in real time.</p>
+    </div>
+
+    <div class="auth-card">
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab active" data-tab="login">Sign in</button>
+            <button type="button" class="auth-tab" data-tab="register">Create account</button>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+            <label for="loginUsername">Username</label>
+            <input id="loginUsername" type="text" autocomplete="username" placeholder="e.g. os_engineer" required>
+
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required>
+
+            <button type="submit" class="btn btn-primary">Sign in</button>
+        </form>
+
+        <form id="registerForm" class="auth-form hidden">
+            <label for="registerUsername">Username</label>
+            <input id="registerUsername" type="text" autocomplete="username" placeholder="At least 3 characters" required>
+
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 6 characters" required>
+
+            <button type="submit" class="btn btn-primary">Create account</button>
+        </form>
+
+        <p id="authMessage" class="auth-message"></p>
+
+    </div>
+
+</main>
+
+<script src="/static/auth.js"></script>
+</body>
+</html>

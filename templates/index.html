@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Virtual Memory Manager</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="core-grid" aria-hidden="true"></div>
+
+<header class="topbar">
+    <div class="topbar-brand">
+        <span class="brand-mark">0x</span>
+        <span class="brand-text">Smart Virtual Memory Manager</span>
+    </div>
+    <div class="topbar-user">
+        <span id="usernameLabel" class="username-pill">—</span>
+        <button id="logoutBtn" class="btn btn-ghost">Log out</button>
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <!-- ================= Dashboard Cards ================= -->
+    <section class="cards" aria-label="Summary metrics">
+        <div class="card">
+            <span class="card-label">Total Requests</span>
+            <span class="card-value" id="cardTotal">0</span>
+        </div>
+        <div class="card card-emerald">
+            <span class="card-label">TLB Hits</span>
+            <span class="card-value" id="cardTlb">0</span>
+        </div>
+        <div class="card card-cyan">
+            <span class="card-label">Memory Hits</span>
+            <span class="card-value" id="cardMemory">0</span>
+        </div>
+        <div class="card card-amber">
+            <span class="card-label">Page Faults</span>
+            <span class="card-value" id="cardFaults">0</span>
+        </div>
+        <div class="card card-rose">
+            <span class="card-label">Thrashing</span>
+            <span class="card-value" id="cardThrashing">0%</span>
+        </div>
+    </section>
+
+    <div class="grid-2">
+
+        <!-- ================= Simulator ================= -->
+        <section class="panel">
+            <h2>Access Simulator</h2>
+
+            <div class="controls">
+                <input type="number" id="pageInput" placeholder="Page number">
+                <select id="algo">
+                    <option value="FIFO">FIFO</option>
+                    <option value="LRU">LRU</option>
+                    <option value="MRU">MRU</option>
+                    <option value="AI">AI-Based</option>
+                </select>
+                <button class="btn btn-primary" onclick="sendPage()">Access Page</button>
+                <button class="btn btn-ghost" onclick="resetSimulator()">Reset</button>
+            </div>
+
+            <div class="status-line" id="status">Access a page to begin.</div>
+
+            <h3 class="subheading">Main Memory Frames</h3>
+            <div id="frames" class="frames"></div>
+
+            <h3 class="subheading">TLB Cache</h3>
+            <div id="tlb" class="frames"></div>
+        </section>
+
+        <!-- ================= Page Fault Trend ================= -->
+        <section class="panel">
+            <h2>Page Fault Trend</h2>
+            <canvas id="faultChart" height="180"></canvas>
+        </section>
+
+    </div>
+
+    <div class="grid-2">
+
+        <!-- ================= Status Distribution ================= -->
+        <section class="panel">
+            <h2>Status Distribution</h2>
+            <canvas id="statusChart" height="220"></canvas>
+        </section>
+
+        <!-- ================= Top Pages ================= -->
+        <section class="panel">
+            <h2>Top Accessed Pages</h2>
+            <canvas id="topPagesChart" height="220"></canvas>
+        </section>
+
+    </div>
+
+    <!-- ================= Algorithm Comparison ================= -->
+    <section class="panel">
+        <h2>Algorithm Comparison Simulator</h2>
+        <p class="panel-hint">Run one access sequence through all four algorithms and compare resulting page faults. This does not affect your live session or history above.</p>
+
+        <div class="controls">
+            <input type="text" id="compareSequence" placeholder="e.g. 1,2,3,4,1,2,5,1,2,3,4,5" class="wide-input">
+            <input type="number" id="compareFrames" placeholder="Frames" value="4" min="1" style="max-width:110px;">
+            <button class="btn btn-primary" onclick="runComparison()">Compare</button>
+        </div>
+
+        <canvas id="compareChart" height="160"></canvas>
+    </section>
+
+    <!-- ================= History ================= -->
+    <section class="panel">
+        <h2>Access History</h2>
+
+        <div class="controls filter-controls">
+            <input type="number" id="filterPage" placeholder="Filter by page">
+            <select id="filterAlgo">
+                <option value="">All algorithms</option>
+                <option value="FIFO">FIFO</option>
+                <option value="LRU">LRU</option>
+                <option value="MRU">MRU</option>
+                <option value="AI">AI-Based</option>
+            </select>
+            <select id="filterStatus">
+                <option value="">All statuses</option>
+                <option value="TLB HIT">TLB HIT</option>
+                <option value="MEMORY HIT">MEMORY HIT</option>
+                <option value="PAGE FAULT">PAGE FAULT</option>
+            </select>
+            <button class="btn btn-primary" onclick="applyFilters()">Search</button>
+            <button class="btn btn-ghost" onclick="resetFilters()">Reset</button>
+            <button class="btn btn-danger" onclick="clearHistory()">Clear History</button>
+        </div>
+
+        <div class="controls export-controls">
+            <button class="btn btn-outline" onclick="exportFile('csv')">⬇ Export CSV</button>
+            <button class="btn btn-outline" onclick="exportFile('pdf')">⬇ Export PDF</button>
+        </div>
+
+        <div id="history" class="history-list"></div>
+    </section>
+
+</main>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
